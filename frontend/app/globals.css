@@ -16,6 +16,14 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth theme colour transitions (excludes opacity/transform so animations still work) */
+*:not([class*="animate"]):not([style*="animation"]) {
+  transition-property: background-color, border-color, box-shadow, color;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
 }
 
 /* Smooth scrolling */
@@ -129,6 +137,10 @@ html { scroll-behavior: smooth; }
   background: rgba(15, 14, 28, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+/* Hide scrollbar */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* Gradient text */
 .gradient-text {

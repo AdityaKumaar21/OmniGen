@@ -1,5 +1,16 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface AuthResponse {
+  token: string;
+  user: AuthUser;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -103,6 +114,22 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+};
+
+// User auth
+export const userApi = {
+  register: (name: string, email: string, password: string) =>
+    request<AuthResponse>("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ name, email, password }),
+    }),
+  login: (email: string, password: string) =>
+    request<AuthResponse>("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    }),
+  me: (token: string) =>
+    request<AuthUser>("/api/auth/me", { headers: authHeaders(token) }),
 };
 
 // Admin
