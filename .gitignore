@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Rust / Cargo
+backend/target/
+
+# Environment files with secrets
+backend/.env
+
+# Frontend (handled by frontend/.gitignore but belt-and-suspenders)
+frontend/.next/
+frontend/node_modules/
+frontend/.env.local
